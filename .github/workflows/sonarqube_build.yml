@@ -37,16 +37,21 @@ jobs:
           cp ./build-wrapper-linux-x86/libinterceptor-x86_64.so ./build-wrapper-linux-x86/libinterceptor-haswell.so
           ./build-wrapper-linux-x86/build-wrapper-linux-x86-64 --out-dir bw-output ./libs/make.sh
 
+      # pull requests from forks get no secrets, so
+      # only analyse when the sonar token is there
       - name: Setup Java
+        if: env.SONAR_TOKEN != ''
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Setup sonarqube
+        if: env.SONAR_TOKEN != ''
         uses: warchant/setup-sonar-scanner@v8
 
       - name: Run sonarqube
+        if: env.SONAR_TOKEN != ''
         run: sonar-scanner
           -Dsonar.host.url=https://sonarcloud.io/
           -Dsonar.login=${{ secrets.SONAR_TOKEN }}
