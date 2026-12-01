@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build Libraries
         run: |
@@ -41,14 +41,14 @@ jobs:
       # only analyse when the sonar token is there
       - name: Setup Java
         if: env.SONAR_TOKEN != ''
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '21'
 
       - name: Setup sonarqube
         if: env.SONAR_TOKEN != ''
-        uses: warchant/setup-sonar-scanner@v8
+        uses: warchant/setup-sonar-scanner@v10
 
       - name: Run sonarqube
         if: env.SONAR_TOKEN != ''
