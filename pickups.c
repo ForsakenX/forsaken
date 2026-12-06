@@ -3335,6 +3335,8 @@ void RandomizePickups( void )
 ===================================================================*/
 bool CheckValidRegenSlot( int16_t Slot )
 {
+	u_int16_t Type;
+
 	/* if the position is inside the group */
 	if( PointInsideSkin( &RegenPoints[ Slot ].Pos, RegenPoints[ Slot ].Group ) )
 		return( true );
@@ -3342,13 +3344,17 @@ bool CheckValidRegenSlot( int16_t Slot )
 	/* set it to be used even though its really not
 	   so we don't assign a pickup to it again */
 
+	Type = RegenPoints[ Slot ].Type;
 	RegenPoints[ Slot ].Status = PU_REGENSTAT_Used;
 	RegenPoints[ Slot ].Wait = 0.0F;
 	RegenPoints[ Slot ].Type = (u_int16_t) -1;
 
-	/* if you are host add pickup thats in the slot to regen list */
-	if( ( IsHost ) )
-		AddPickupToRegen( RegenPoints[ Slot ].Type );
+	/* if you are host add pickup thats in the slot to regen list,
+	   when it is allowed in this game (same test as the loader) */
+	if( IsHost && ( FilterPickup( Type ) ||
+		( ( Type == PICKUP_Flag ) && CaptureTheFlag ) ||
+		( ( Type == PICKUP_Bounty ) && BountyHunt ) ) )
+		AddPickupToRegen( Type );
 
 	/* let people know the pic file is messed up! */
     DebugPrintf("pickups: Bad regen point detected! The PIC file needs to be fixed!\n");
