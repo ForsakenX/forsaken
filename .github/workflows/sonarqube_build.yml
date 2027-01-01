@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build Libraries
         run: |
@@ -44,7 +44,7 @@ jobs:
       - name: Run sonarqube
         if: env.SONAR_TOKEN != ''
         continue-on-error: true
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         with:
           args: >
             -Dsonar.projectKey=ForsakenX_forsaken
